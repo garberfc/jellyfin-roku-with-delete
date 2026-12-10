@@ -17,6 +17,7 @@
             //"host": "${promptForHost}",
             //WARNING: don't edit this value. Instead, set "brightscript.debug.password": "YOUR_PASSWORD_HERE" in your vscode user settings
             //"password": "${promptForPassword}",
+            "password": "4949"
         },
     ]
 }
