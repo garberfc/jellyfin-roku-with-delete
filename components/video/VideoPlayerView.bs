@@ -1908,7 +1908,7 @@ end function
 '
 ' @param {string} tracknameToFind - TrackName for subtitle we're looking to match
 ' @return {integer} indicating Roku's index for requested subtitle track. Returns SubtitleSelection.NONE if not found
-function availSubtitleTrackIdx(tracknameToFind as string) as integer
+function availSubtitleTrackIdxLocal(tracknameToFind as string) as integer
     ' Giving an empty substring to Instr will always return position 1
     if not isValidAndNotEmpty(tracknameToFind) then return SubtitleSelection.NONE
 
@@ -1935,7 +1935,7 @@ sub applyPendingSubtitleTrack()
     if not isValid(m.pendingSubtitle) then return
     if not isValidAndNotEmpty(m.top.availableSubtitleTracks) then return
 
-    availableSubtitleTrackIndex = availSubtitleTrackIdx(m.pendingSubtitle.Track.TrackName)
+    availableSubtitleTrackIndex = availSubtitleTrackIdxLocal(m.pendingSubtitle.Track.TrackName)
     if availableSubtitleTrackIndex = SubtitleSelection.NONE then return
 
     if m.pendingSubtitle.IsForced and not isValid(m.originalClosedCaptionState)
